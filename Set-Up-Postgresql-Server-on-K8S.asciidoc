@@ -1,1 +1,6 @@
 ## Set Up Postgresql Server on K8S
+
+Prepare a k8s cluster composed of one master node and two worker nodes.
+
+Follow the steps in [](https://www.linuxidc.com/Linux/2018-11/155331.htm). Set up an NFS server on a single VM. Install NFS client on each node of k8s.
+
