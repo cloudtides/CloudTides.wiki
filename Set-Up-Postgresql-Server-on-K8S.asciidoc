@@ -19,4 +19,23 @@ After these two commands, type `kubectl get po`, you will find a pending pod, wh
 
 Next add two persistent volumes to k8s. The purpose is to specify the location of data storage on NFS server.
 
-First ensure two directories on NFS server are specified for storage according to [NFS](https://www.linuxidc.com/Linux/2018-11/155331.htm).
+First ensure two directories on NFS server are specified for storage according to [NFS](https://www.linuxidc.com/Linux/2018-11/155331.htm). Create two [pv.yaml](https://github.com/scienterprise/CloudTides/blob/master/postgresql/pv.yaml) on master node with NFS server IP and path correctly specified. Create the two `pv` with `kubectl`
+
+```
+kubectl create -f pv1.yaml
+kubectl create -f pv2.yaml
+```
+
+The postgresql server is now running. Expose the service with node port 30123, the `yaml` file can be found at [svc.yaml](https://github.com/scienterprise/CloudTides/blob/master/postgresql/svc.yaml)
+
+```
+kubectl apply -f svc.yaml
+```
+
+Get the password,
+
+```
+kubectl get secret postgres.acid-minimal-cluster.credentials -o 'jsonpath={.data.password}' | base64 -d
+```
+
+You can now access the database server through [pgadmin](https://www.pgadmin.org/).
