@@ -1,6 +1,22 @@
 ## Set Up Postgresql Server on K8S
 
+### Preparation
+
 Prepare a k8s cluster composed of one master node and two worker nodes.
 
-Follow the steps in [](https://www.linuxidc.com/Linux/2018-11/155331.htm). Set up an NFS server on a single VM. Install NFS client on each node of k8s.
+Follow the steps in [NFS](https://www.linuxidc.com/Linux/2018-11/155331.htm). Set up an NFS server on a single VM. Install NFS client on each node of k8s.
 
+### Start Postgresql Service
+
+On the master node, type the following commands:
+
+```
+kubectl apply -k github.com/zalando/postgres-operator/manifests
+kubectl apply -f https://raw.githubusercontent.com/zalando/postgres-operator/master/manifests/minimal-postgres-manifest.yaml
+```
+
+After these two commands, type `kubectl get po`, you will find a pending pod, which is the first instance we want to create.
+
+Next add two persistent volumes to k8s. The purpose is to specify the location of data storage on NFS server.
+
+First ensure two directories on NFS server are specified for storage according to [NFS](https://www.linuxidc.com/Linux/2018-11/155331.htm).
