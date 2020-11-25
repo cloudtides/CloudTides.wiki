@@ -1,4 +1,4 @@
-## Set Up Postgresql Server on K8S
+## NFS Approach
 
 ### Preparation
 
@@ -39,3 +39,6 @@ kubectl get secret postgres.acid-minimal-cluster.credentials -o 'jsonpath={.data
 ```
 
 You can now access the database server through [pgadmin](https://www.pgadmin.org/).
+
+## Local Storage Approach
+https://severalnines.com/database-blog/using-kubernetes-deploy-postgresql
